@@ -11,6 +11,8 @@ layout: single
 ---
 Some of the books I have recently read. (Items marked with a :thumbsup: are ones that I really enjoyed.)
 
+* [Surely You're Joking, Mr. Feynman - Richard P. Feynman](https://www.amazon.com/dp/0393316041) - 12/2026
+
 * [The Code Breaker - Walter Isaacson](https://www.amazon.com/dp/1982115866) - 10/2026 (:thumbsup:)
 
 * [Together - Vivek Murthy](https://www.amazon.com/Together-Healing-Connection-Sometimes-Lonely/dp/0062913301/) - 07/2026 (:thumbsup:)
