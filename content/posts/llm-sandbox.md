@@ -4,11 +4,11 @@ date: 2026-12-05
 draft: false
 tags: ["tech", "ai-assisted"]
 ---
-The biggest use of AI will be in offensive and defensive attacks. With the explosion of recent attacks secure practices is no longer optional. 
+Today, one of the biggest use of AI is in exploiting (and defending against) vulnerabilities. It seems like the Wuhan moment of the internet is upon us ! Everything, everywhere all at once !
 
-One unlooked vector is that we trust our models way too much ! With the increasing popularity of open source models, it is just a matter of time before a popular open source model is poison pilled. What happens when an LLM _seems_ to be useful but also has a backdoor that is exfiltrating crentials from your session ? The result will not be pretty.
+One unlooked vector is that we trust our models way too much ! With the increasing popularity of open source models, it is just a matter of time before a popular open source model is poison pilled. What happens when an LLM _seems_ to be useful but also has a backdoor that is exfiltrating credentials from your session ? The result will not be pretty.
 
-Getting into a habit of putting some safeguards while executing LLMs is prudent. Here are some ways to do that.
+Getting into the habit of putting some safeguards while executing LLMs is prudent. Here are some ways to do that.
 
 # Sandboxing in Claude
 
@@ -28,7 +28,7 @@ NOTE: This is not foolproof sandboxing. There are [many things](https://code.cla
 
 # Sandboxing via a microVM
 
-A much betterway would be to always run LLM generated code inside a microVM. These are use and throw and would never touch your localdev. e.g. lets say you want to write code to parse some log files and generate stats for the amount of data parsed, number of errors, info, debug lines etc. I used a microVM provider called [E2B](https://e2b.dev) to run it and provide me the result:
+A much better way would be to always run LLM generated code inside a microVM. These are use and throw and would never touch your localdev. e.g. lets say you want to write code to parse some log files and generate stats for the amount of data parsed, number of errors, info, debug lines etc. I used a microVM provider called [E2B](https://e2b.dev) to run it and provide me the result:
 
 {{< highlight bash >}}
 pip3 install e2b anthropic
@@ -36,12 +36,12 @@ export E2B_API_KEY=...  ANTHROPIC_API_KEY=...
 python e2b_log_parser.py messy_app.log answer_key.json
 {{< / highlight >}}
 
-`The actual code is not important here. Just ask your LLM to generate similar sample code.`
+`The actual code is not important here as it was written by AI. Just ask your favourite LLM to generate similar sample code.`
 
-The python code essentialy used the e2b sdk, fired up a microVM in the cloud, generated code, executed it, did this in a loop until it got it right, then terminated the microVM. All without running anything on my local environment.
+The python code essentially used the e2b sdk, fired up a microVM in the cloud, generated code using claude, executed it, did this in a loop until it got it right, then terminated the microVM. All without running anything on my local environment.
 
 {{< figure src="/images/e2b_sandbox.png">}}
 
 There are many other ways to leverage microVMs and I would encourage everyone to start looking at such security practices by default.
 
-It's ok to be paranoid !
+And yes, it's ok to be paranoid !
